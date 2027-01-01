@@ -1,18 +1,18 @@
-# Release checklist — 1.0.0-rc.1
+# Release checklist — 1.0.0
 
-Before any public launch:
 - [x] Implement local HTML/asset checks and comparison reports.
-- [x] Add reproducible test fixtures and unit tests.
-- [x] Add MIT license text and contribution/security documentation.
-- [x] Configure read-only CI with pinned actions.
-- [ ] Confirm CI succeeds on every configured Python version in this clean repository (same RC previously passed Python 3.10–3.13).
-- [ ] Verify current source and all new repository commits contain no personal email or credentials. Original development repository remains private and its history is not imported.
-- [x] Owner enables GitHub private commit email and blocks exposing pushes (verified).
-- [x] Owner approves a separate clean release repository; original history is preserved privately.
-- [ ] Confirm license/copyright attribution with owner before public distribution.
-- [ ] Review actual RC behavior using real, authorized static builds.
-- [ ] Owner approves public visibility.
-- [ ] Tag and publish stable release after all required checks pass.
+- [x] Add reproducible unit and end-to-end tests.
+- [x] Add MIT license, contribution guide and security policy.
+- [x] Configure read-only CI with pinned GitHub Actions.
+- [x] Confirm CI on Python 3.10–3.13 for the preceding release candidate.
+- [x] Owner enables private commit email and blocks exposed-email pushes.
+- [x] Owner approves a separate release repository; prior history remains private.
+- [x] Inspect the clean repository's imported source and first two commit metadata records.
+- [x] Exercise an authorized private HTML preview and related assets locally;
+  input and reports excluded from the repository (not a complete site export).
+- [ ] Confirm CI and final commit-history email checks for the v1.0.0 build.
+- [ ] Confirm MIT license/copyright attribution and public visibility with owner.
+- [ ] Tag and publish release after the final approval and verification.
 
-No production website code, credentials or content are needed for this project.
-This repository remains private until release approval.
+The source root does not include the private website data. This repository
+remains private until the owner authorizes public distribution.

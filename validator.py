@@ -12,7 +12,7 @@ import posixpath
 import re
 from urllib.parse import unquote, urljoin, urlsplit
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 MAX_HTML_BYTES = 10 * 1024 * 1024
 
 
@@ -26,6 +26,7 @@ class Page(HTMLParser):
         self.meta = {}
         self.h1 = 0
         self.ids = []
+        self.named_anchors = []
         self.links = []
         self.images = []
         self.resources = []
@@ -49,6 +50,8 @@ class Page(HTMLParser):
             self.h1 += 1
         if tag == "meta":
             self.meta[a.get("name", "").lower()] = a.get("content", "")
+        if tag == "a" and a.get("name"):
+            self.named_anchors.append(a["name"])
         if tag == "a" and "href" in a:
             self.links.append((a["href"], line))
         if tag == "img":
@@ -72,7 +75,9 @@ class Page(HTMLParser):
             if "alternate" in rel and "hreflang" in a:
                 self.alternates.append((a["hreflang"], a.get("href", ""), line))
 
-    handle_startendtag = handle_starttag
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -162,7 +167,7 @@ def audit(root: Path, origin: str = "https://release.example") -> dict:
         found = next((c for c in candidates if c in inventory), None)
         if found is None:
             add(file, "broken-" + kind, f"Local target missing: {target}", "error", line)
-        elif u.fragment and found in doc and unquote(u.fragment) not in doc[found].ids:
+        elif u.fragment and found in doc and unquote(u.fragment) not in doc[found].ids + doc[found].named_anchors:
             add(file, "broken-anchor", f"Anchor missing: {target}", "error", line)
 
     titles = Counter(p.title.casefold() for p in doc.values() if p.title)

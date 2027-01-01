@@ -2,7 +2,7 @@
 
 An offline, dependency-free release audit tool for static HTML websites.
 
-**Status:** v1.0.0-rc.1 release candidate. MIT-licensed; the repository is still private pending public release approval.
+**Status:** v1.0.0 release build. MIT-licensed. Publication and the release tag are pending owner approval.
 
 ## Why
 
@@ -32,7 +32,7 @@ errors, and 2 means invalid input or an I/O failure.
 
 - Empty, repeated, or missing titles; missing meta descriptions and page language.
 - Main H1 count and duplicate IDs (heuristic quality checks).
-- Local links, local anchor fragments, image, script, stylesheet and media source files.
+- Local links, local anchor fragments (including legacy named anchors), image, script, stylesheet and media source files.
 - Missing image alt attributes (empty alt is allowed for decorative images).
 - Missing, duplicate, empty, or broken local canonical links.
 - Basic hreflang syntax, duplicate languages, and broken local alternate targets.
