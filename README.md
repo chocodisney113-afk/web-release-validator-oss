@@ -2,7 +2,7 @@
 
 An offline, dependency-free release audit tool for static HTML websites.
 
-**Status:** v1.0.0 release build. MIT-licensed. Publication and the release tag are pending owner approval.
+**Status:** v1.0.0 · MIT-licensed.
 
 ## Why
 

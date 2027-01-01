@@ -4,7 +4,7 @@
 
 Please do not post credentials, private website files, or personal information
 in an issue. Contact the repository owner privately; if GitHub private
-vulnerability reporting is enabled after public launch, use the Security tab.
+vulnerability reporting is enabled, use the Security tab.
 Provide a synthetic reproducer and affected version. Do not test systems
 without their owner's authorization.
 
@@ -22,4 +22,4 @@ a substitute for separating confidential data from build output.
 
 CI uses read-only repository permissions and commit-pinned actions, and
 does not require secrets. The project uses only Python's standard library.
-Development preview: no security certification or guaranteed support period.
+No security certification or guaranteed support period.

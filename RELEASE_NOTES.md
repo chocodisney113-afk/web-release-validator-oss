@@ -1,6 +1,6 @@
 # Web Release Validator v1.0.0
 
-First stable-version build; publication is pending repository owner approval.
+First stable-version distribution.
 
 ## Highlights
 - Offline static-site HTML quality, SEO metadata, local link and asset checks.
